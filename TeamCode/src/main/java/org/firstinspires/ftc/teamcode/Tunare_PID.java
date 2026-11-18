@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 
-public class FunctiePreTunare implements Subsystem {
+public class Tunare_PID implements Subsystem {
     private DcMotorEx shooter1;
     private DcMotorEx shooter2;
 
@@ -23,9 +23,6 @@ public class FunctiePreTunare implements Subsystem {
     double[] stepsizes = { 10.0, 1.0, 0.1, 0.01, 0.001 };
     int stepIndex = 1;
 
-
-
-
     ButtonReader stepIncrease;
     ButtonReader Fincrease;
     ButtonReader Fdecrease;
@@ -36,7 +33,7 @@ public class FunctiePreTunare implements Subsystem {
     ButtonReader Vel_Up;
     ButtonReader Vel_Dn;
 
-    public FunctiePreTunare(GamepadEx ct, Telemetry telemetry)
+    public Tunare_PID(GamepadEx ct, Telemetry telemetry)
     {
         this.ct1 = ct;
         this.telemetry = telemetry;

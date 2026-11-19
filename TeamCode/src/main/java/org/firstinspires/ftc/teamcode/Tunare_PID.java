@@ -13,7 +13,6 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 public class Tunare_PID implements Subsystem {
     private DcMotorEx shooter1;
     private DcMotorEx shooter2;
-
     private boolean active = false;
     private GamepadEx ct1;
     private Telemetry telemetry;
@@ -127,8 +126,6 @@ public class Tunare_PID implements Subsystem {
                shooter1.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
                shooter2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
-
-
             if (stop.wasJustPressed()) {
 
                 shooter1.setVelocity(0);
@@ -136,7 +133,7 @@ public class Tunare_PID implements Subsystem {
                 active = false;
             }
 
-            }
+        }
 
         telemetry.addData("Active", active);
         telemetry.addData("P", "%.3f", P);

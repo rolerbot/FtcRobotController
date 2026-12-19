@@ -23,6 +23,7 @@ public class RobotPinpoint{
     public double dist = 0;
     private int targetX = 0;
     private int targetY = 0;
+    private int resetCount = 0;
 
     RobotPinpoint(HardwareMap hardwareMap)
     {
@@ -54,6 +55,7 @@ public class RobotPinpoint{
         //pinpoint.setPosition(0, 0, heading);
        // pinpoint.setHeading(0, AngleUnit.DEGREES);
         pinpoint.update();
+        resetCount++;
     }
 
     public void UpdatePos()
@@ -69,6 +71,23 @@ public class RobotPinpoint{
     public Pose2D getPosition()
     {
         return pinpoint.getPosition();
+    }
+
+    public double GetX() { return x; }
+    public double GetY() { return y; }
+    public double GetHeading() { return heading; }
+    public int GetResetCount() { return resetCount; }
+
+    public double GetVelX() {
+        return 0.0;
+    }
+
+    public double GetVelY() {
+        return 0.0;
+    }
+
+    public double GetHeadingVelocityRad() {
+        return 0.0;
     }
 
     private void DistanceToTarget()

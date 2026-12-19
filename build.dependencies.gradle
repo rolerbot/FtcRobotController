@@ -6,10 +6,12 @@ repositories {
     maven { url = "https://mymaven.bylazar.com/releases" }
     maven { url = 'https://maven.pedropathing.com/' }
     maven { url = "https://mymaven.bylazar.com/releases" }
+    maven { url 'https://repo.dairy.foundation/releases/'}
 
 }
 
 dependencies {
+
     implementation 'org.firstinspires.ftc:Inspection:12.0.0'
     implementation 'org.firstinspires.ftc:Blocks:12.0.0'
     implementation 'org.firstinspires.ftc:RobotCore:12.0.0'
@@ -22,9 +24,9 @@ dependencies {
 
     runtimeOnly 'org.tensorflow:tensorflow-lite:2.12.0'
 
-    // Pedro Pathing v2.0.4 (using GitHub release)
-    implementation 'com.github.Pedro-Pathing:PedroPathing:v2.0.4'
-    //implementation 'com.pedropathing:pedro:2.0.4'
+    // Pedro Pathing v3 (using GitHub release)
+    implementation 'com.pedropathing:revhub:3.0.2'
+    implementation 'com.pedropathing:tuning:1.0.0'
 
     // FTC Dashboard
     implementation 'com.acmerobotics.dashboard:dashboard:0.4.16'
@@ -42,4 +44,3 @@ dependencies {
     //http://192.168.43.1:8080/dash
 
 }
-

@@ -10,9 +10,8 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
-import com.pedropathing.control.PIDFCoefficients;
 
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 /**
  * Drivetrain2 - varianta de test pentru Drivetrain (aceleasi motoare, aceleasi comenzi).
@@ -67,6 +66,15 @@ public class Drivetrain implements Subsystem {
     // Daca refaceti tuning-ul Pedro, se schimba automat si aici. HOLD_KP/KD/KS de mai sus nu se folosesc;
     // din constantele de aici conteaza doar deadband-urile si pragul de renuntare (GIVEUP).
     public static boolean HOLD_CA_PEDRO = true;
+    // Pedro 3 (Foresight) nu mai are PIDF-uri translational/heading pe care sa le citim de aici,
+    // asa ca valorile PIDF vechi din Pedro 2.x (pedroPathing/Constants) sunt copiate mai jos.
+    // Scalarile de hold si unghiul rotilor se iau in continuare din pedro/Constants.
+    public static double HOLD_PEDRO_T_P = 0.195;   // vechi translationalPIDFCoefficients P
+    public static double HOLD_PEDRO_T_D = 0.017;   // vechi translationalPIDFCoefficients D
+    public static double HOLD_PEDRO_T_F = 0.013;   // vechi translationalPIDFCoefficients F
+    public static double HOLD_PEDRO_H_P = 1.3;     // vechi headingPIDFCoefficients P
+    public static double HOLD_PEDRO_H_D = 0.03;    // vechi headingPIDFCoefficients D
+    public static double HOLD_PEDRO_H_F = 0.02;    // vechi headingPIDFCoefficients F
     // Cat de "dur" tine pozitia, ca multiplicator peste calculul Pedro (P, D si F cresc la fel):
     //  1.0 = exact follower.holdPoint() din Pedro (moale)
     //  ~2.2 = cat de tare corecteaza Pedro cand urmareste un traseu (PIDF-ul fara scalarea de hold)
@@ -325,12 +333,11 @@ public class Drivetrain implements Subsystem {
             return null;
         }
 
-        PIDFCoefficients tc = Constants.followerConstants.coefficientsTranslationalPIDF;
-        PIDFCoefficients hc = Constants.followerConstants.coefficientsHeadingPIDF;
-        double tScale = Constants.followerConstants.holdPointTranslationalScaling;
-        double hScale = Constants.followerConstants.holdPointHeadingScaling;
-        double maxP = Constants.driveConstants.maxPower;
-        double t = Math.atan2(Constants.driveConstants.yVelocity, Constants.driveConstants.xVelocity);
+        double tScale = Constants.foresightConfig.holdPointTranslationalScaling.get(); // default 0.45, ca in 2.x
+        double hScale = Constants.foresightConfig.holdPointHeadingScaling.get();       // default 0.35, ca in 2.x
+        double maxP = 1.0; // vechi driveConstants.maxPower(1); in Pedro 3 nu mai e in MecanumConfig
+        double t = Math.atan2(Constants.foresightConfig.maxAchievableStrafeVelocity.get(),   // vechi yVelocity
+                              Constants.foresightConfig.maxAchievableForwardVelocity.get()); // vechi xVelocity
         double cosT = Math.cos(t), sinT = Math.sin(t);
 
         double vx = robotPinpoint.getVelX(), vy = robotPinpoint.getVelY();
@@ -340,7 +347,7 @@ public class Drivetrain implements Subsystem {
         if (holdErrIn > HOLD_DEADBAND_IN) {
             double ux = ex / holdErrIn, uy = ey / holdErrIn;   // directia spre punctul de mentinere
             double dErr = -(vx * ux + vy * uy);                 // d|e|/dt
-            double mag = (tc.P * holdErrIn + tc.D * dErr + tc.F) * tScale * HOLD_RIGIDITATE;
+            double mag = (HOLD_PEDRO_T_P * holdErrIn + HOLD_PEDRO_T_D * dErr + HOLD_PEDRO_T_F) * tScale * HOLD_RIGIDITATE;
             mag = Range.clip(mag, 0, maxP);
             double fx = ux * mag, fy = uy * mag;                // pe teren
             fwd = fx * cos + fy * sin;                          // in sistemul robotului
@@ -352,7 +359,7 @@ public class Drivetrain implements Subsystem {
             double e = Math.toRadians(holdErrDeg);
             double dErr = -robotPinpoint.getVelHeading();
             double sens = Math.signum(e);
-            turn = (hc.P * e + hc.D * dErr + hc.F * sens) * hScale * HOLD_RIGIDITATE;
+            turn = (HOLD_PEDRO_H_P * e + HOLD_PEDRO_H_D * dErr + HOLD_PEDRO_H_F * sens) * hScale * HOLD_RIGIDITATE;
             turn = Range.clip(turn, -maxP, maxP);
         }
 

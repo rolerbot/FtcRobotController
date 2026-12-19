@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Configurable
 public class RobotPinpoint{
@@ -24,7 +24,10 @@ public class RobotPinpoint{
     {
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
         pinpoint.initialize();
-        pinpoint.setOffsets(Constants.localizerConstants.strafePodX, Constants.localizerConstants.forwardPodY, DistanceUnit.INCH);
+        // Pedro 3: xPodOffset = vechiul forwardPodY, yPodOffset = vechiul strafePodX.
+        // Ordinea (yPodOffset, xPodOffset) e pastrata exact ca in codul vechi (strafePodX, forwardPodY).
+        // ATENTIE: Pedro si RobotPinpoint1 folosesc ordinea (xPodOffset, yPodOffset).
+        pinpoint.setOffsets(Constants.localizerConfig.yPodOffset.get(), Constants.localizerConfig.xPodOffset.get(), DistanceUnit.INCH);
         pinpoint.setHeading(0, AngleUnit.DEGREES);
         pinpoint.update();
     }

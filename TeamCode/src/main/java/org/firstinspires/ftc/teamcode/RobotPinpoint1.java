@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class RobotPinpoint1 {
     private GoBildaPinpointDriver pinpoint;
@@ -34,7 +34,7 @@ public class RobotPinpoint1 {
     Conectarea la Pinpoint si se configureaza
      */
     public RobotPinpoint1(HardwareMap hardwareMap) {
-        pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, Constants.localizerConstants.hardwareMapName);
+        pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, Constants.localizerConfig.name.get());
 
         configurePinpoint();
         pinpoint.update();
@@ -44,16 +44,16 @@ public class RobotPinpoint1 {
     //configuram pinpoint
     public void configurePinpoint() {
         pinpoint.setOffsets(
-                Constants.localizerConstants.forwardPodY,
-                Constants.localizerConstants.strafePodX,
-                Constants.localizerConstants.distanceUnit
+                Constants.localizerConfig.xPodOffset.get(),   // vechi forwardPodY
+                Constants.localizerConfig.yPodOffset.get(),   // vechi strafePodX
+                Constants.localizerConfig.offsetUnits.get()
         );
 
-        pinpoint.setEncoderResolution(Constants.localizerConstants.encoderResolution);
+        pinpoint.setEncoderResolution(Constants.localizerConfig.podType.get());
 
         pinpoint.setEncoderDirections(
-                Constants.localizerConstants.forwardEncoderDirection,
-                Constants.localizerConstants.strafeEncoderDirection
+                Constants.localizerConfig.xPodDirection.get(),   // vechi forwardEncoderDirection
+                Constants.localizerConfig.yPodDirection.get()    // vechi strafeEncoderDirection
         );
     }
 

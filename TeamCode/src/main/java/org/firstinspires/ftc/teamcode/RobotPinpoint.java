@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.bylazar.configurables.TPair;
 import com.bylazar.configurables.annotations.Configurable;
-import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -10,12 +8,9 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
-enum MatchColor{Blue, Red};
 @Configurable
 public class RobotPinpoint{
-    private MatchColor matchColor = MatchColor.Blue;
     private GoBildaPinpointDriver pinpoint;
-    private GamepadEx gamepad;
 
     //Robot position and heading
     private double heading;
@@ -32,22 +27,6 @@ public class RobotPinpoint{
         pinpoint.setOffsets(Constants.localizerConstants.strafePodX, Constants.localizerConstants.forwardPodY, DistanceUnit.INCH);
         pinpoint.setHeading(0, AngleUnit.DEGREES);
         pinpoint.update();
-    }
-
-    public void Initialize(MatchColor matchColor, GamepadEx gamepad)
-    {
-        this.matchColor = matchColor;
-        this.gamepad = gamepad;
-        if(matchColor == MatchColor.Blue)
-        {
-           // targetX = ;
-           // targetY = ;
-        }
-        else
-        {
-           // targetX = ;
-          //  targetY = ;
-        }
     }
 
     public void ResetPos()

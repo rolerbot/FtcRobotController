@@ -37,7 +37,7 @@ public class Drivetrain implements Subsystem {
     private DcMotorEx MotorSD = null; // spate dreapta
     private ButtonReader Viteza;
     private final GamepadEx ct1, ct2;
-    private final RobotPinpoint robotPinpoint;
+    private final RobotPinpoint1 robotPinpoint;
 
     double schimbator = 0.4; // ca in Drivetrain (TeleOp-ul il schimba direct)
 
@@ -98,7 +98,7 @@ public class Drivetrain implements Subsystem {
     private double holdErrIn = 0, holdErrDeg = 0;
     private final double[] speeds = new double[4];
 
-    public Drivetrain(GamepadEx ct1, GamepadEx ct2, RobotPinpoint robotPinpoint) {
+    public Drivetrain(GamepadEx ct1, GamepadEx ct2, RobotPinpoint1 robotPinpoint) {
         this.ct1 = ct1;
         this.ct2 = ct2;
         this.robotPinpoint = robotPinpoint;
@@ -163,8 +163,8 @@ public class Drivetrain implements Subsystem {
         boolean rampDone = curDrive == 0 && curStrafe == 0 && curTwist == 0;
 
         boolean robotStill = robotPinpoint == null || (
-                Math.hypot(robotPinpoint.GetVelX(), robotPinpoint.GetVelY()) < HOLD_MAX_SPEED_IN_S
-                        && Math.abs(Math.toDegrees(robotPinpoint.GetHeadingVelocityRad())) < HOLD_MAX_TURN_DEG_S);
+                        Math.hypot(robotPinpoint.getVelX(), robotPinpoint.getVelY()) < HOLD_MAX_SPEED_IN_S
+                        && Math.abs(Math.toDegrees(robotPinpoint.getVelHeading())) < HOLD_MAX_TURN_DEG_S);
 
         // ---------- stari ----------
         if (driverActive) {
@@ -186,10 +186,10 @@ public class Drivetrain implements Subsystem {
                 nrMentineri++;
                 erMaxIn = 0;
                 erMaxDeg = 0;
-                lastResetCount = robotPinpoint.GetResetCount();
-                holdX = robotPinpoint.GetX();
-                holdY = robotPinpoint.GetY();
-                holdH = robotPinpoint.GetHeading();
+                lastResetCount = robotPinpoint.getResetC();
+                holdX = robotPinpoint.getX();
+                holdY = robotPinpoint.getY();
+                holdH = robotPinpoint.getHeading();
                 stare = Stare.MENTINERE;
             }
         }
@@ -197,7 +197,7 @@ public class Drivetrain implements Subsystem {
             stare = Stare.OPRIT;
         }
         // reset de pozitie (bumper) in timpul mentinerii: punctul vechi nu mai e valid
-        if (stare == Stare.MENTINERE && robotPinpoint.GetResetCount() != lastResetCount) {
+        if (stare == Stare.MENTINERE && robotPinpoint.getResetC() != lastResetCount) {
             stare = Stare.MENTINERE_ANULATA;
             motivAnulare = "reset Pinpoint";
             stoppedTimer.reset();
@@ -252,9 +252,9 @@ public class Drivetrain implements Subsystem {
      */
     private double[] HoldCorrection() {
         if (HOLD_CA_PEDRO) return HoldCorrectionPedro();
-        double x = robotPinpoint.GetX();
-        double y = robotPinpoint.GetY();
-        double hDeg = robotPinpoint.GetHeading();
+        double x = robotPinpoint.getX();
+        double y = robotPinpoint.getY();
+        double hDeg = robotPinpoint.getHeading();
         double h = Math.toRadians(hDeg);
 
         double ex = holdX - x;
@@ -272,10 +272,10 @@ public class Drivetrain implements Subsystem {
         double cos = Math.cos(h), sin = Math.sin(h);
         double errFwd = ex * cos + ey * sin;
         double errLeft = -ex * sin + ey * cos;
-        double vx = robotPinpoint.GetVelX(), vy = robotPinpoint.GetVelY();
+        double vx = robotPinpoint.getVelX(), vy = robotPinpoint.getVelY();
         double vFwd = vx * cos + vy * sin;
         double vLeft = -vx * sin + vy * cos;
-        double omegaDeg = Math.toDegrees(robotPinpoint.GetHeadingVelocityRad());
+        double omegaDeg = Math.toDegrees(robotPinpoint.getVelHeading());
 
         double fwd = 0, left = 0, turn = 0;
         if (holdErrIn > HOLD_DEADBAND_IN) {
@@ -309,9 +309,9 @@ public class Drivetrain implements Subsystem {
      * de/dt e luat din viteza Pinpoint (aceeasi valoare, fara zgomotul derivatei numerice).
      */
     private double[] HoldCorrectionPedro() {
-        double x = robotPinpoint.GetX();
-        double y = robotPinpoint.GetY();
-        double hDeg = robotPinpoint.GetHeading();
+        double x = robotPinpoint.getX();
+        double y = robotPinpoint.getY();
+        double hDeg = robotPinpoint.getHeading();
         double h = Math.toRadians(hDeg);
 
         double ex = holdX - x;
@@ -333,7 +333,7 @@ public class Drivetrain implements Subsystem {
         double t = Math.atan2(Constants.driveConstants.yVelocity, Constants.driveConstants.xVelocity);
         double cosT = Math.cos(t), sinT = Math.sin(t);
 
-        double vx = robotPinpoint.GetVelX(), vy = robotPinpoint.GetVelY();
+        double vx = robotPinpoint.getVelX(), vy = robotPinpoint.getVelY();
         double cos = Math.cos(h), sin = Math.sin(h);
 
         double fwd = 0, left = 0;
@@ -350,7 +350,7 @@ public class Drivetrain implements Subsystem {
         double turn = 0;
         if (Math.abs(holdErrDeg) > HOLD_DEADBAND_DEG) {
             double e = Math.toRadians(holdErrDeg);
-            double dErr = -robotPinpoint.GetHeadingVelocityRad();
+            double dErr = -robotPinpoint.getVelHeading();
             double sens = Math.signum(e);
             turn = (hc.P * e + hc.D * dErr + hc.F * sens) * hScale * HOLD_RIGIDITATE;
             turn = Range.clip(turn, -maxP, maxP);

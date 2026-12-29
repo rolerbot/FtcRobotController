@@ -1,18 +1,18 @@
-package org.firstinspires.ftc.teamcode.tunare;
+package org.firstinspires.ftc.teamcode.tuning.shooter;
 
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp(name = "PID_Tune", group = "Linear Opmode")
-public class PID_Tune extends LinearOpMode {
+public class ShooterPidTuneOpMode extends LinearOpMode {
 
     private GamepadEx ct1;
-    private Tunare_PID tunarepid;
+    private ShooterPidTune tunarepid;
 
     private void Initialize() {
         ct1 = new GamepadEx(gamepad1);
-        tunarepid = new Tunare_PID(ct1, telemetry);
+        tunarepid = new ShooterPidTune(ct1, telemetry);
         tunarepid.Initialize(hardwareMap);
     }
 

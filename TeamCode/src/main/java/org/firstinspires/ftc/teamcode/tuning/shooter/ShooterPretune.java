@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.tunare;
+package org.firstinspires.ftc.teamcode.tuning.shooter;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import com.arcrobotics.ftclib.gamepad.ButtonReader;
@@ -7,9 +7,9 @@ import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import org.firstinspires.ftc.teamcode.Subsystem;
+import org.firstinspires.ftc.teamcode.robotSubsystems.Subsystem;
 
-public class FunctiePreTunare implements Subsystem {
+public class ShooterPretune implements Subsystem {
     private DcMotorEx shooter1;
     private DcMotorEx shooter2;
 
@@ -27,7 +27,7 @@ public class FunctiePreTunare implements Subsystem {
     ButtonReader start;
     ButtonReader stop;
 
-    public FunctiePreTunare(GamepadEx ct, Telemetry telemetry)
+    public ShooterPretune(GamepadEx ct, Telemetry telemetry)
     {
         this.ct1 = ct;
         this.telemetry = telemetry;

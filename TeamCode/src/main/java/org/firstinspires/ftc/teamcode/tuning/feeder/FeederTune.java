@@ -1,14 +1,14 @@
-package org.firstinspires.ftc.teamcode.tunare;
+package org.firstinspires.ftc.teamcode.tuning.feeder;
 
 import com.qualcomm.robotcore.hardware.*;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import com.arcrobotics.ftclib.gamepad.ButtonReader;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
-import org.firstinspires.ftc.teamcode.Subsystem;
+import org.firstinspires.ftc.teamcode.robotSubsystems.Subsystem;
 
 
-public class Tunare_Feeder implements Subsystem {
+public class FeederTune implements Subsystem {
     private DcMotorEx feeder;
     private boolean active = false;
     private GamepadEx ct1;
@@ -29,7 +29,7 @@ public class Tunare_Feeder implements Subsystem {
     ButtonReader Vel_Up;
     ButtonReader Vel_Dn;
 
-    public Tunare_Feeder(GamepadEx ct, Telemetry telemetry)
+    public FeederTune(GamepadEx ct, Telemetry telemetry)
     {
         this.ct1 = ct;
         this.telemetry = telemetry;

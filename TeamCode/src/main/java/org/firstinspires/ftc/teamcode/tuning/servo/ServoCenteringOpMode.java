@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.tunare;
+package org.firstinspires.ftc.teamcode.tuning.servo;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;

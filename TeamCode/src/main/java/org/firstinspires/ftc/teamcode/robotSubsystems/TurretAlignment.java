@@ -1,13 +1,14 @@
-package org.firstinspires.ftc.teamcode.Functiibot.turela;
+package org.firstinspires.ftc.teamcode.robotSubsystems;
 
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
+import org.firstinspires.ftc.teamcode.localization.RobotPinpoint;
 
-public class TuretAlignment {
+public class TurretAlignment {
 
-    private final RobotPinpoint1 pinpoint;
+    private final RobotPinpoint pinpoint;
 
     private Servo servoRight;
     private Servo servoLeft;
@@ -38,7 +39,7 @@ public class TuretAlignment {
 
     public static double FLIGHT_TIME_SECONDS = 0.5;
 
-    public TuretAlignment(HardwareMap hardwareMap, RobotPinpoint1 pinpoint)
+    public TurretAlignment(HardwareMap hardwareMap, RobotPinpoint pinpoint)
     {
         this.pinpoint = pinpoint;
         servoRight = hardwareMap.get(Servo.class, "servoRight");

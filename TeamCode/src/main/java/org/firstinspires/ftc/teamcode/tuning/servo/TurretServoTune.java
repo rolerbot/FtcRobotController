@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.tunare;
+package org.firstinspires.ftc.teamcode.tuning.servo;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.util.Range;
 
 /** Manual servo positioning for measuring turret limits. Values are not saved. */
 @TeleOp(name = "Turet Servo Tune", group = "Tuning")
-public class TuretServoTune extends LinearOpMode {
+public class TurretServoTune extends LinearOpMode {
     private static final double MECHANICAL_CENTER = 0.69;
     private static final double REPEAT_SECONDS = 0.10;
     private static final double STICK_DEADBAND = 0.15;

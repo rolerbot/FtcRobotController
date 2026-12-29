@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.tunare;
+package org.firstinspires.ftc.teamcode.tuning.shooter;
 
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -7,14 +7,14 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 @Disabled
 @TeleOp(name = "Shooter_Pretune", group = "Linear Opmode")
-public class Shooter_Pretune extends LinearOpMode {
+public class ShooterPretuneOpMode extends LinearOpMode {
 
     private GamepadEx ct1;
-    private FunctiePreTunare preTunare;
+    private ShooterPretune preTunare;
 
     private void Initialize() {
         ct1 = new GamepadEx(gamepad1);
-        preTunare = new FunctiePreTunare(ct1, telemetry);
+        preTunare = new ShooterPretune(ct1, telemetry);
         preTunare.Initialize(hardwareMap);
     }
 

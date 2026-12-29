@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Functiibot.turela;
+package org.firstinspires.ftc.teamcode.localization;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -7,7 +7,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-public class RobotPinpoint1 {
+public class RobotPinpoint {
     private GoBildaPinpointDriver pinpoint;
 
     //pozitia curenta a robotului
@@ -31,7 +31,7 @@ public class RobotPinpoint1 {
     /*
     Conectarea la Pinpoint si se configureaza
      */
-    public RobotPinpoint1(HardwareMap hardwareMap) {
+    public RobotPinpoint(HardwareMap hardwareMap) {
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, Constants.localizerConfig.name.get());
 
         configurePinpoint();

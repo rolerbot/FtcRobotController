@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Functiibot;
+package org.firstinspires.ftc.teamcode.robotSubsystems;
 
 import com.arcrobotics.ftclib.gamepad.ButtonReader;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
@@ -11,8 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.Functiibot.turela.RobotPinpoint1;
-import org.firstinspires.ftc.teamcode.Subsystem;
+import org.firstinspires.ftc.teamcode.localization.RobotPinpoint;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 /**
@@ -38,7 +37,7 @@ public class Drivetrain implements Subsystem {
     private DcMotorEx MotorSD = null; // spate dreapta
     private ButtonReader Viteza;
     private final GamepadEx ct1, ct2;
-    private final RobotPinpoint1 robotPinpoint;
+    private final RobotPinpoint robotPinpoint;
 
     double schimbator = 0.4; // ca in Drivetrain (TeleOp-ul il schimba direct)
 
@@ -112,7 +111,7 @@ public class Drivetrain implements Subsystem {
     private double holdErrIn = 0, holdErrDeg = 0;
     private final double[] speeds = new double[4];
 
-    public Drivetrain(GamepadEx ct1, GamepadEx ct2, RobotPinpoint1 robotPinpoint) {
+    public Drivetrain(GamepadEx ct1, GamepadEx ct2, RobotPinpoint robotPinpoint) {
         this.ct1 = ct1;
         this.ct2 = ct2;
         this.robotPinpoint = robotPinpoint;

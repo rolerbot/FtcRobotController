@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Functiibot;
+package org.firstinspires.ftc.teamcode.robotSubsystems;
 
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
-import org.firstinspires.ftc.teamcode.exempleNati.VoltageHelp;
+import org.firstinspires.ftc.teamcode.util.VoltageHelp;
 
 // cand termina de tras sa vibreze controleru
 public class Shooter {

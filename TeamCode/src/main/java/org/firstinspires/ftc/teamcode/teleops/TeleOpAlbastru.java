@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teleops;
 
-import com.arcrobotics.ftclib.gamepad.ButtonReader;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
-import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import org.firstinspires.ftc.teamcode.Functiibot.Drivetrain;
+import org.firstinspires.ftc.teamcode.Functiibot.Intake;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "RobotAlbastru", group = "Linear Opmode")
 public class TeleOpAlbastru extends LinearOpMode {
@@ -24,7 +24,7 @@ public class TeleOpAlbastru extends LinearOpMode {
 
         drivetrain = new Drivetrain(ct1);
         drivetrain.Initialize(hardwareMap);
-        drivetrain.schimbator = 1.4 - drivetrain.schimbator;
+        drivetrain.setStartingSpeed(1.0);
 
         intake = new Intake(ct1);
         intake.Initialize(hardwareMap);

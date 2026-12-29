@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Functiibot.turela;
 
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -17,15 +17,15 @@ public class TuretAlignment {
     public static double GoalX =  0;
     public static double GoalY = 0;
 
-    //pozitile servo cand e drept
+    // Centru mecanic verificat pe robot: ambele servo-uri la 0.5.
     public static double RightCenter = 0.5;
     public static double LeftCenter = 0.5;
 
     // variabile care arata cat se misac un servo pentru fiecare grad al turelei
-    // unu e neagativ ca e in oglinda
+    // ambele pozitii cresc pentru acelasi unghi al turelei
 
     public static double RightPerDegree = 1.0 / 180.0;
-    public static double LeftPerDegree = -1.0 / 180.0;
+    public static double LeftPerDegree = 1.0 / 180.0;
 
     //limite sa nu bubuiasca
     //momentan sunt valori random

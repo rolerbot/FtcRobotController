@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Functiibot;
 
 import com.arcrobotics.ftclib.gamepad.ButtonReader;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
@@ -11,6 +11,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
+import org.firstinspires.ftc.teamcode.Functiibot.turela.RobotPinpoint1;
+import org.firstinspires.ftc.teamcode.Subsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 /**
@@ -39,6 +41,10 @@ public class Drivetrain implements Subsystem {
     private final RobotPinpoint1 robotPinpoint;
 
     double schimbator = 0.4; // ca in Drivetrain (TeleOp-ul il schimba direct)
+
+    public void setStartingSpeed(double speed) {
+        schimbator = speed;
+    }
 
     // ===================== OPRIRE LINA =====================
     // Cat de repede scade puterea cand lasi joystick-ul (putere pe secunda).

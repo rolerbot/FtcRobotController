@@ -15,12 +15,13 @@ public class Shooter {
     private DcMotorEx shooter2;
     private Servo trapa;
     private final GamepadEx ct1;
+    private final Intake intake;
     private VoltageHelp voltageHelp;
 
     private static final double TARGET_VELOCITY = 1500;
     private static final double TRAP_CLOSE_POSITION = 0.0;
     private static final double TRAP_OPEN_POSITION = 0.5;
-    private static final double OPEN_TIME_SECONDS = 0.5;
+    private static final double TRAP_SETTLE_SECONDS = 0.20;
 
     double F = 13;
     double P = 10;
@@ -30,12 +31,11 @@ public class Shooter {
     //cronometru folosit pt trapa -> verifica in fiecare loop
     private final ElapsedTime shotTimer = new ElapsedTime();
 
-    // variabila pentru detectarea apasarii lui x
-    private boolean lastXState = false;
     private boolean trapOpen = false;  // ne spune daca trapa e deschisa
 
-    public Shooter(GamepadEx ct1) {
+    public Shooter(GamepadEx ct1, Intake intake) {
         this.ct1 = ct1;
+        this.intake = intake;
     }
 
     //initializare
@@ -63,25 +63,15 @@ public class Shooter {
         shooter1.setVelocity(TARGET_VELOCITY);
         shooter2.setVelocity(TARGET_VELOCITY);
 
-        /*
-        butonul  a fost apasat daca curentXstate = true
-        lastXstate e fals -> x nu a fost apasat
-        detectam o singura apas nu tot loopul cand tin butonul
-         */
-        boolean currentXState = ct1.gamepad.x;
-        boolean xWasPressed = currentXState && !lastXState;
-
-        //daca x a fost apasat si trapa e inchisa baietu scuipa bile
-
-        if (xWasPressed && !trapOpen) {
+        boolean shooting = ct1.gamepad.right_trigger > 0.1;
+        if (shooting && !trapOpen) {
             OpenTrapdoor();
         }
-
-        if (trapOpen && shotTimer.seconds() >= OPEN_TIME_SECONDS) {
+        if (!shooting && trapOpen) {
             CloseTrapdoor();
+            ct1.gamepad.rumble(200);
         }
-
-        lastXState = currentXState;
+        intake.setShooting(shooting, shooting && shotTimer.seconds() >= TRAP_SETTLE_SECONDS);
     }
 
     private void OpenTrapdoor() {
@@ -109,6 +99,7 @@ public class Shooter {
     public void stop() {
         shooter1.setVelocity(0);
         shooter2.setVelocity(0);
+        intake.setShooting(false, false);
 
         trapa.setPosition(TRAP_CLOSE_POSITION);
         trapOpen = false;

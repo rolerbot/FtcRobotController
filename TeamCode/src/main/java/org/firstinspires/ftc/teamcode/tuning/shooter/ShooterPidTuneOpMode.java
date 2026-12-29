@@ -21,9 +21,13 @@ public class ShooterPidTuneOpMode extends LinearOpMode {
         Initialize();
         waitForStart();
 
-        while (opModeIsActive()) {
-            tunarepid.Run();
-            idle();
+        try {
+            while (opModeIsActive()) {
+                tunarepid.Run();
+                idle();
+            }
+        } finally {
+            tunarepid.Stop();
         }
     }
 }

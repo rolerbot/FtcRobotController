@@ -19,6 +19,8 @@ public class ColorSensorDistanceTest extends LinearOpMode {
 
         double min = Double.MAX_VALUE;
         double max = 0;
+        int rawMin = Integer.MAX_VALUE;
+        int rawMax = 0;
 
         telemetry.addLine("A = reseteaza minimul si maximul");
         telemetry.update();
@@ -26,17 +28,24 @@ public class ColorSensorDistanceTest extends LinearOpMode {
 
         while (opModeIsActive()) {
             double distance = sensor.getDistance(DistanceUnit.CM);
+            int raw = sensor.rawOptical(); // 0..2047, mai mare = mai aproape
 
             if (gamepad1.aWasPressed()) {
                 min = Double.MAX_VALUE;
                 max = 0;
+                rawMin = Integer.MAX_VALUE;
+                rawMax = 0;
             }
             min = Math.min(min, distance);
             max = Math.max(max, distance);
+            rawMin = Math.min(rawMin, raw);
+            rawMax = Math.max(rawMax, raw);
 
             telemetry.addData("Distanta", "%.2f cm", distance);
             telemetry.addData("Minim", "%.2f cm", min);
             telemetry.addData("Maxim", "%.2f cm", max);
+            telemetry.addData("Brut", raw);
+            telemetry.addData("Brut minim / maxim", "%d / %d", rawMin, rawMax);
             telemetry.update();
         }
     }

@@ -20,11 +20,13 @@ public class ServoAnalogTest extends LinearOpMode {
     public void runOpMode() {
         int n = NAMES.length;
         AnalogInput[] inputs = new AnalogInput[n];
+        // min / max = capetele citite pana acum, zero = voltii la "drept inainte"
         double[] min = new double[n];
         double[] max = new double[n];
         double[] zero = new double[n];
 
         for (int i = 0; i < n; i++) {
+            // tryGet intoarce null daca lipseste, ca testul sa mearga si cu un singur fir
             inputs[i] = hardwareMap.tryGet(AnalogInput.class, NAMES[i]);
             min[i] = Double.MAX_VALUE;
             max[i] = 0;
@@ -40,6 +42,7 @@ public class ServoAnalogTest extends LinearOpMode {
 
         boolean lastA = false, lastB = false;
         while (opModeIsActive()) {
+            // comparam cu bucla trecuta, ca o apasare sa conteze o singura data
             boolean a = gamepad1.a, b = gamepad1.b;
 
             for (int i = 0; i < n; i++) {
@@ -57,6 +60,7 @@ public class ServoAnalogTest extends LinearOpMode {
                 max[i] = Math.max(max[i], volts);
                 if (a && !lastA) zero[i] = volts;
 
+                // volti -> grade fata de zero, intre -180 si 180
                 double degrees = normalize((volts - zero[i]) / FULL_VOLTS * 360.0);
 
                 telemetry.addLine("--- " + NAMES[i]);
